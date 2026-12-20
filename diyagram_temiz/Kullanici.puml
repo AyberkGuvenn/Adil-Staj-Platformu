@@ -1,0 +1,14 @@
+@startuml
+abstract class Kullanici {
+    + {static} kullaniciSayac : int = 0
+    - id : int
+    - eposta : string
+    + Id : int <<get>> <<set>>
+    + Eposta : string <<get>> <<set>>
+    + Kullanici(eposta:string)
+    + {abstract} RolAdiGetir() : string
+    + <<virtual>> OzetBilgiGetir() : string
+}
+IOzetle <|-- Kullanici
+Kullanici --> "KayitTarihi" DateTime
+@enduml

@@ -1,0 +1,5 @@
+@startuml
+interface IBildirimGonder {
+    BildirimGonder(alici:string, mesaj:string) : string
+}
+@enduml

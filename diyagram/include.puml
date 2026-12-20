@@ -1,0 +1,18 @@
+@startuml
+!include .\\Adil_Staj\Form1.puml
+!include .\\Adil_Staj\Form1.Designer.puml
+!include .\\Adil_Staj\Program.puml
+!include .\\FinalOdevi\Form1.puml
+!include .\\ProjeAdil_Staj\Aday.puml
+!include .\\ProjeAdil_Staj\Basvuru.puml
+!include .\\ProjeAdil_Staj\BildirimFactory.puml
+!include .\\ProjeAdil_Staj\EpostaBildirim.puml
+!include .\\ProjeAdil_Staj\IBildirimGonder.puml
+!include .\\ProjeAdil_Staj\IOzetle.puml
+!include .\\ProjeAdil_Staj\Isilani.puml
+!include .\\ProjeAdil_Staj\Isveren.puml
+!include .\\ProjeAdil_Staj\IYetenekEslestir.puml
+!include .\\ProjeAdil_Staj\Kullanici.puml
+!include .\\ProjeAdil_Staj\PlatformServisi.puml
+!include .\\ProjeAdil_Staj\SmsBildirim.puml
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+class Form1 <<partial>> {
+    + Form1()
+    - Form1_Load(sender:object, e:EventArgs) : void
+    - button_ilan_Click(sender:object, e:EventArgs) : void
+    - button_filtrele_Click(sender:object, e:EventArgs) : void
+    - button_profil_Click(sender:object, e:EventArgs) : void
+    - button_basvur_Click(sender:object, e:EventArgs) : void
+    - button_mulakat_Click(sender:object, e:EventArgs) : void
+    - Basvuru_DurumDegisti(sender:object?, e:EventArgs) : void
+    - IlanListesiniYenile(liste:List<Isilani>) : void
+    - BasvuruListesiniYenile() : void
+}
+class "List`1"<T> {
+}
+Form <|-- Form1
+Form1 --> "servis" PlatformServisi
+Form1 o-> "siraliBasvurular<Basvuru>" "List`1"
+Form1 o-> "gorunenIlanlar<Isilani>" "List`1"
+@enduml

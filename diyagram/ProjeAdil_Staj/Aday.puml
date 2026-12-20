@@ -1,0 +1,20 @@
+@startuml
+class Aday {
+    - <<const>> MIN_AD_UZUNLUK : int = 3
+    - {static} adaySayac : int = 0
+    - gercekAdSoyad : string
+    - tecrubeYili : int
+    - yetenekler : string
+    - anonimKodu : string
+    + GercekAdSoyad : string <<get>> <<set>>
+    + TecrubeYili : int <<get>> <<set>>
+    + Yetenekler : string <<get>> <<set>>
+    + AnonimKodu : string <<get>> <<set>>
+    + Aday(gercekAdSoyad:string, eposta:string, tecrubeYili:int, yetenekler:string)
+    + <<override>> RolAdiGetir() : string
+    + UyumOraniHesapla(arananyetenekler:string) : double
+    + <<override>> OzetBilgiGetir() : string
+}
+Kullanici <|-- Aday
+IYetenekEslestir <|-- Aday
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+class Isilani {
+    - {static} ilanSayac : int = 0
+    - ilanId : int
+    - baslik : string
+    - arananYetenekler : string
+    - ilanTuru : string
+    + IlanId : int <<get>>
+    + Baslik : string <<get>> <<set>>
+    + ArananYetenekler : string <<get>> <<set>>
+    + IlanTuru : string <<get>> <<set>>
+    + Isilani(baslik:string, arananYetenekler:string, ilanTuru:string)
+    + OzetBilgiGetir() : string
+}
+IOzetle <|-- Isilani
+@enduml

@@ -1,0 +1,35 @@
+@startuml
+class Form1 <<partial>> {
+    # <<override>> Dispose(disposing:bool) : void
+    - InitializeComponent() : void
+}
+Form1 --> "button_profil" Button
+Form1 --> "groupBox1" GroupBox
+Form1 --> "groupBox2" GroupBox
+Form1 --> "groupBox3" GroupBox
+Form1 --> "groupBox4" GroupBox
+Form1 --> "button_ilan" Button
+Form1 --> "button_basvur" Button
+Form1 --> "button_mulakat" Button
+Form1 --> "textBox_isim" TextBox
+Form1 --> "label4" Label
+Form1 --> "label3" Label
+Form1 --> "label2" Label
+Form1 --> "numericUpDown_Tecrube" NumericUpDown
+Form1 --> "textBox_yetenek" TextBox
+Form1 --> "textBox_eposta" TextBox
+Form1 --> "label1" Label
+Form1 --> "listBox_aktifilan" ListBox
+Form1 --> "label7" Label
+Form1 --> "label6" Label
+Form1 --> "label5" Label
+Form1 --> "comboBox_ilan" ComboBox
+Form1 --> "textBox_ilanyetenek" TextBox
+Form1 --> "textBox_ilanbaslik" TextBox
+Form1 --> "listBox_gelenbasvuru" ListBox
+Form1 --> "label8" Label
+Form1 --> "comboBox_Filtre" ComboBox
+Form1 --> "comboAday" ComboBox
+Form1 --> "label9" Label
+Form1 --> "button_filtrele" Button
+@enduml

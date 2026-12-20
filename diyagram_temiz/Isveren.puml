@@ -1,0 +1,10 @@
+@startuml
+class Isveren {
+    - sirketAdi : string
+    + SirketAdi : string <<get>> <<set>>
+    + Isveren(eposta:string, sirketAdi:string)
+    + <<override>> RolAdiGetir() : string
+    + <<override>> OzetBilgiGetir() : string
+}
+Kullanici <|-- Isveren
+@enduml

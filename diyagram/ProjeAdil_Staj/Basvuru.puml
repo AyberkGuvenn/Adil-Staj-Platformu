@@ -1,0 +1,14 @@
+@startuml
+class Basvuru <<sealed>> {
+    +  <<event>> DurumDegisti : EventHandler? 
+    + UyumOrani : double <<get>>
+    + DavetGonderildiMi : bool <<get>>
+    + Basvuru(basvuranAday:Aday, ilan:Isilani)
+    + DavetIsaretle() : void
+    + OzetBilgiGetir() : string
+}
+IOzetle <|-- Basvuru
+Basvuru --> "BasvuranAday" Aday
+Basvuru --> "Ilan" Isilani
+Basvuru --> "BasvuruTarihi" DateTime
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+class PlatformServisi {
+    + PlatformServisi(bildirimGonderici:IBildirimGonder)
+    - EpostaGecerliMi(eposta:string) : bool
+    + AdayKaydet(adSoyad:string, eposta:string, tecrubeYili:int, yetenekler:string) : Aday
+    + IsverenKaydet(eposta:string, sirketAdi:string) : Isveren
+    + IlanEkle(baslik:string, arananYetenekler:string, ilanTuru:string) : Isilani
+    + BasvuruYap(aday:Aday, ilan:Isilani) : Basvuru
+    + MulakatDavetiGonder(basvuru:Basvuru) : string
+    + TureGoreIlanlariGetir(ilanTuru:string) : List<Isilani>
+    + UyumSiraliBasvurulariGetir() : List<Basvuru>
+    + TumKullaniciOzetleriGetir() : List<string>
+}
+class "List`1"<T> {
+}
+PlatformServisi o-> "Kullanicilar<Kullanici>" "List`1"
+PlatformServisi o-> "Ilanlar<Isilani>" "List`1"
+PlatformServisi o-> "Basvurular<Basvuru>" "List`1"
+PlatformServisi --> "_bildirimGonderici" IBildirimGonder
+@enduml

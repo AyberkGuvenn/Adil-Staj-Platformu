@@ -1,0 +1,6 @@
+@startuml
+class EpostaBildirim {
+    + BildirimGonder(alici:string, mesaj:string) : string
+}
+IBildirimGonder <|-- EpostaBildirim
+@enduml

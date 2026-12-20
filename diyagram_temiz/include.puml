@@ -1,0 +1,104 @@
+@startuml
+class Aday {
+    - <<const>> MIN_AD_UZUNLUK : int = 3
+    - {static} adaySayac : int = 0
+    - gercekAdSoyad : string
+    - tecrubeYili : int
+    - yetenekler : string
+    - anonimKodu : string
+    + GercekAdSoyad : string <<get>> <<set>>
+    + TecrubeYili : int <<get>> <<set>>
+    + Yetenekler : string <<get>> <<set>>
+    + AnonimKodu : string <<get>> <<set>>
+    + Aday(gercekAdSoyad:string, eposta:string, tecrubeYili:int, yetenekler:string)
+    + <<override>> RolAdiGetir() : string
+    + UyumOraniHesapla(arananyetenekler:string) : double
+    + <<override>> OzetBilgiGetir() : string
+}
+Kullanici <|-- Aday
+IYetenekEslestir <|-- Aday
+class Basvuru <<sealed>> {
+    +  <<event>> DurumDegisti : EventHandler? 
+    + UyumOrani : double <<get>>
+    + DavetGonderildiMi : bool <<get>>
+    + Basvuru(basvuranAday:Aday, ilan:Isilani)
+    + DavetIsaretle() : void
+    + OzetBilgiGetir() : string
+}
+IOzetle <|-- Basvuru
+Basvuru --> "BasvuranAday" Aday
+Basvuru --> "Ilan" Isilani
+Basvuru --> "BasvuruTarihi" DateTime
+class BildirimFactory <<static>> {
+    + {static} Olustur(tur:string) : IBildirimGonder
+}
+class EpostaBildirim {
+    + BildirimGonder(alici:string, mesaj:string) : string
+}
+IBildirimGonder <|-- EpostaBildirim
+interface IBildirimGonder {
+    BildirimGonder(alici:string, mesaj:string) : string
+}
+interface IOzetle {
+    OzetBilgiGetir() : string
+}
+class Isilani {
+    - {static} ilanSayac : int = 0
+    - ilanId : int
+    - baslik : string
+    - arananYetenekler : string
+    - ilanTuru : string
+    + IlanId : int <<get>>
+    + Baslik : string <<get>> <<set>>
+    + ArananYetenekler : string <<get>> <<set>>
+    + IlanTuru : string <<get>> <<set>>
+    + Isilani(baslik:string, arananYetenekler:string, ilanTuru:string)
+    + OzetBilgiGetir() : string
+}
+IOzetle <|-- Isilani
+class Isveren {
+    - sirketAdi : string
+    + SirketAdi : string <<get>> <<set>>
+    + Isveren(eposta:string, sirketAdi:string)
+    + <<override>> RolAdiGetir() : string
+    + <<override>> OzetBilgiGetir() : string
+}
+Kullanici <|-- Isveren
+interface IYetenekEslestir {
+    UyumOraniHesapla(arananyetenekler:string) : double
+}
+abstract class Kullanici {
+    + {static} kullaniciSayac : int = 0
+    - id : int
+    - eposta : string
+    + Id : int <<get>> <<set>>
+    + Eposta : string <<get>> <<set>>
+    + Kullanici(eposta:string)
+    + {abstract} RolAdiGetir() : string
+    + <<virtual>> OzetBilgiGetir() : string
+}
+IOzetle <|-- Kullanici
+Kullanici --> "KayitTarihi" DateTime
+class PlatformServisi {
+    + PlatformServisi(bildirimGonderici:IBildirimGonder)
+    - EpostaGecerliMi(eposta:string) : bool
+    + AdayKaydet(adSoyad:string, eposta:string, tecrubeYili:int, yetenekler:string) : Aday
+    + IsverenKaydet(eposta:string, sirketAdi:string) : Isveren
+    + IlanEkle(baslik:string, arananYetenekler:string, ilanTuru:string) : Isilani
+    + BasvuruYap(aday:Aday, ilan:Isilani) : Basvuru
+    + MulakatDavetiGonder(basvuru:Basvuru) : string
+    + TureGoreIlanlariGetir(ilanTuru:string) : List<Isilani>
+    + UyumSiraliBasvurulariGetir() : List<Basvuru>
+    + TumKullaniciOzetleriGetir() : List<string>
+}
+class "List`1"<T> {
+}
+PlatformServisi o-> "Kullanicilar<Kullanici>" "List`1"
+PlatformServisi o-> "Ilanlar<Isilani>" "List`1"
+PlatformServisi o-> "Basvurular<Basvuru>" "List`1"
+PlatformServisi --> "_bildirimGonderici" IBildirimGonder
+class SmsBildirim {
+    + BildirimGonder(alici:string, mesaj:string) : string
+}
+IBildirimGonder <|-- SmsBildirim
+@enduml
