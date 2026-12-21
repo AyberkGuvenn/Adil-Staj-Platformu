@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Threading.Tasks;
 
 namespace Proje.Adil_Staj
 {
@@ -11,13 +11,22 @@ namespace Proje.Adil_Staj
         public List<Basvuru> Basvurular { get; } = new List<Basvuru>();
 
         private readonly IBildirimGonder _bildirimGonderici;
+        private readonly GitHubServisi _githubServisi;
+        private readonly IAiDegerlendirici _aiDegerlendirici;
 
         public PlatformServisi(IBildirimGonder bildirimGonderici)
+            : this(bildirimGonderici, new HibritAiDegerlendirici())
+        {
+        }
+
+        public PlatformServisi(IBildirimGonder bildirimGonderici, IAiDegerlendirici aiDegerlendirici)
         {
             if (bildirimGonderici == null)
                 throw new Exception("Geçerli bir bildirim servisi sağlanmalıdır!");
 
             _bildirimGonderici = bildirimGonderici;
+            _aiDegerlendirici = aiDegerlendirici ?? new HibritAiDegerlendirici();
+            _githubServisi = new GitHubServisi();
         }
 
         private bool EpostaGecerliMi(string eposta)
@@ -43,6 +52,11 @@ namespace Proje.Adil_Staj
 
         public Aday AdayKaydet(string adSoyad, string eposta, int tecrubeYili, string yetenekler)
         {
+            return AdayKaydet(adSoyad, eposta, tecrubeYili, yetenekler, string.Empty, string.Empty);
+        }
+
+        public Aday AdayKaydet(string adSoyad, string eposta, int tecrubeYili, string yetenekler, string githubLinki, string anonimProjeOzeti)
+        {
             if (!EpostaGecerliMi(eposta))
                 throw new Exception("Geçerli bir e-posta adresi giriniz! (Örn: ad@mail.com)");
 
@@ -53,9 +67,27 @@ namespace Proje.Adil_Staj
                     throw new Exception("Bu e-posta adresi ile zaten kayıt olunmuş!");
             }
 
-            Aday yeniAday = new Aday(adSoyad, temizEposta, tecrubeYili, yetenekler);
+            Aday yeniAday = new Aday(adSoyad, temizEposta, tecrubeYili, yetenekler, githubLinki, anonimProjeOzeti);
             Kullanicilar.Add(yeniAday);
             return yeniAday;
+        }
+
+        public Task<GitHubProfilOzeti> GitHubProfilAnalizEtAsync(string githubLinki)
+        {
+            return _githubServisi.ProfilGetirAsync(githubLinki);
+        }
+
+        public Task<DegerlendirmeSonucu> AdayIlanUyumDegerlendirAsync(Aday aday, Isilani ilan)
+        {
+            if (aday == null || ilan == null)
+                throw new Exception("Değerlendirme için geçerli aday ve ilan seçilmelidir!");
+
+            return _aiDegerlendirici.DegerlendirAsync(
+                aday.Yetenekler,
+                aday.AnonimProjeOzeti,
+                aday.TecrubeYili,
+                ilan.Baslik,
+                ilan.ArananYetenekler);
         }
 
         public Isveren IsverenKaydet(string eposta, string sirketAdi)
@@ -144,6 +176,7 @@ namespace Proje.Adil_Staj
 
             return sirali;
         }
+
         public List<string> TumKullaniciOzetleriGetir()
         {
             List<string> ozetler = new List<string>();

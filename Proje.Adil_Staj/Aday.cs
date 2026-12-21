@@ -1,4 +1,6 @@
-﻿namespace Proje.Adil_Staj
+﻿using System;
+
+namespace Proje.Adil_Staj
 {
     public class Aday : Kullanici, IYetenekEslestir
     {
@@ -8,6 +10,9 @@
         private int tecrubeYili;
         private string yetenekler = string.Empty;
         private string anonimKodu = string.Empty;
+        private string githubLinki = string.Empty;
+        private string anonimProjeOzeti = string.Empty;
+
         public string GercekAdSoyad
         {
             get { return gercekAdSoyad; }
@@ -18,6 +23,7 @@
                 gercekAdSoyad = value.Trim();
             }
         }
+
         public int TecrubeYili
         {
             get { return tecrubeYili; }
@@ -28,6 +34,7 @@
                 tecrubeYili = value;
             }
         }
+
         public string Yetenekler
         {
             get { return yetenekler; }
@@ -38,19 +45,42 @@
                 yetenekler = value.Trim();
             }
         }
+
         public string AnonimKodu
         {
             get { return anonimKodu; }
             set { }
         }
-        public Aday(string gercekAdSoyad, string eposta, int tecrubeYili, string yetenekler) : base(eposta)
+
+        public string GitHubLinki
+        {
+            get { return githubLinki; }
+            set { githubLinki = string.IsNullOrWhiteSpace(value) ? string.Empty : value.Trim(); }
+        }
+
+        public string AnonimProjeOzeti
+        {
+            get { return anonimProjeOzeti; }
+            set { anonimProjeOzeti = string.IsNullOrWhiteSpace(value) ? string.Empty : value.Trim(); }
+        }
+
+        public Aday(string gercekAdSoyad, string eposta, int tecrubeYili, string yetenekler)
+            : this(gercekAdSoyad, eposta, tecrubeYili, yetenekler, string.Empty, string.Empty)
+        {
+        }
+
+        public Aday(string gercekAdSoyad, string eposta, int tecrubeYili, string yetenekler, string githubLinki, string anonimProjeOzeti)
+            : base(eposta)
         {
             this.GercekAdSoyad = gercekAdSoyad;
             this.TecrubeYili = tecrubeYili;
             this.Yetenekler = yetenekler;
+            this.GitHubLinki = githubLinki;
+            this.AnonimProjeOzeti = anonimProjeOzeti;
             adaySayac++;
             this.anonimKodu = $"ADAY-{adaySayac:D3}";
         }
+
         public override string RolAdiGetir()
         {
             return "Aday";
@@ -82,12 +112,14 @@
                         break;
                     }
                 }
-            }   
+            }
+
             if (arananSayisi == 0)
                 return 0;
 
             return Math.Round((double)eslesenSayisi / arananSayisi * 100, 1);
         }
+
         public override string OzetBilgiGetir()
         {
             return $"{AnonimKodu} | Tecrübe: {TecrubeYili} Yıl | Yetenekler: {Yetenekler} | Tarih: {KayitTarihi:dd.MM.yyyy}";

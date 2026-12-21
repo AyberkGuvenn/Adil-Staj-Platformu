@@ -1,30 +1,30 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ClassDiagram MajorVersion="1" MinorVersion="1">
   <Class Name="Proje.Adil_Staj.Aday">
-    <Position X="2" Y="2.75" Width="1.75" />
+    <Position X="1.5" Y="0.5" Width="1.75" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAIAAAQCAAgiAAAAAgAACAIBAAAAAQAAAAAICA=</HashCode>
+      <HashCode>AABAAAAIAAAQCAggiAAIAAgAACAIBAAAAAQAAAAAICA=</HashCode>
       <FileName>Aday.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="Proje.Adil_Staj.Basvuru" BaseTypeListCollapsed="true">
-    <Position X="6.5" Y="2.25" Width="1.75" />
+    <Position X="6.5" Y="0.5" Width="1.75" />
     <TypeIdentifier>
-      <HashCode>IAAAAAAAAAAAAAAAAABAAAAAAAAIAAIBACABAAAAEAA=</HashCode>
+      <HashCode>IAAAAAAAAAAAgAAAAABAAAAAAAAIAAIhICABAAAAEAA=</HashCode>
       <FileName>Basvuru.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="Proje.Adil_Staj.BildirimFactory">
-    <Position X="6.75" Y="0.5" Width="1.5" />
+    <Position X="8.75" Y="4.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>BildirimFactory.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Proje.Adil_Staj.EpostaBildirim" BaseTypeListCollapsed="true">
-    <Position X="13.5" Y="0.75" Width="1.5" />
+    <Position X="13.5" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>EpostaBildirim.cs</FileName>
@@ -32,7 +32,7 @@
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="Proje.Adil_Staj.Isilani" BaseTypeListCollapsed="true">
-    <Position X="8.75" Y="1" Width="1.75" />
+    <Position X="8.75" Y="0.5" Width="1.75" />
     <TypeIdentifier>
       <HashCode>EAEAAAABAAAEAAAAAAAQAAAAEAAIAABAAAAAQBAAAAA=</HashCode>
       <FileName>Isilani.cs</FileName>
@@ -40,14 +40,14 @@
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="Proje.Adil_Staj.Isveren">
-    <Position X="4.75" Y="4.5" Width="1.5" />
+    <Position X="1.5" Y="5.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAACAIAAAAAAAAAAAAICA=</HashCode>
       <FileName>Isveren.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Proje.Adil_Staj.Kullanici">
-    <Position X="4.75" Y="0.5" Width="1.5" />
+    <Position X="4.25" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAECAAAAAAAAAAAAAAAAAAAAgAAoAAAAAAAAAAABIgA=</HashCode>
       <FileName>Kullanici.cs</FileName>
@@ -57,37 +57,96 @@
   <Class Name="Proje.Adil_Staj.PlatformServisi">
     <Position X="10.75" Y="0.5" Width="2.25" />
     <TypeIdentifier>
-      <HashCode>QAAAIAgAAAAAAACEAAAAEAAAAAICAgAIAAQAAIAAAAg=</HashCode>
+      <HashCode>QAAAIAgIAAAAAACEAAAQEAAAAAIKAgAIAEQAAIAAAAg=</HashCode>
       <FileName>PlatformServisi.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Proje.Adil_Staj.SmsBildirim" BaseTypeListCollapsed="true">
-    <Position X="13.5" Y="2.25" Width="1.5" />
+    <Position X="13.5" Y="2" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>SmsBildirim.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
+  <Class Name="Proje.Adil_Staj.GeminiDegerlendirici" BaseTypeListCollapsed="true">
+    <Position X="11.5" Y="6" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAIAAAAQAAAgAAAAAAAAAAACCAAAAAAAAAAAA=</HashCode>
+      <FileName>GeminiDegerlendirici.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Proje.Adil_Staj.YedekDegerlendirici" BaseTypeListCollapsed="true">
+    <Position X="6" Y="8.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>GeminiDegerlendirici.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Proje.Adil_Staj.HibritAiDegerlendirici" BaseTypeListCollapsed="true">
+    <Position X="9.5" Y="6" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAIAAAQAAAAAAAAAAAAAAAAAAAAAAACAAAAAA=</HashCode>
+      <FileName>GeminiDegerlendirici.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Proje.Adil_Staj.GitHubRepoOzeti">
+    <Position X="5.75" Y="6" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAgAAAAAAAAAAAAAABAAAAgAJAAAAA=</HashCode>
+      <FileName>GitHubServisi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Proje.Adil_Staj.GitHubProfilOzeti">
+    <Position X="3.5" Y="8" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAEAAAAAEAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAgA=</HashCode>
+      <FileName>GitHubServisi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Proje.Adil_Staj.GitHubServisi">
+    <Position X="7.5" Y="6" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAAIAAAAAAAAAACAAAAAAACAAAAAAAAAAAA=</HashCode>
+      <FileName>GitHubServisi.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Proje.Adil_Staj.DegerlendirmeSonucu">
+    <Position X="3.75" Y="6" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAACAAAACQAAAAAAAAAAAAAAAACAAAAAAAAA=</HashCode>
+      <FileName>IAiDegerlendirici.cs</FileName>
+    </TypeIdentifier>
+  </Class>
   <Interface Name="Proje.Adil_Staj.IBildirimGonder">
-    <Position X="13.5" Y="6" Width="1.75" />
+    <Position X="13.5" Y="5.75" Width="1.75" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>IBildirimGonder.cs</FileName>
     </TypeIdentifier>
   </Interface>
   <Interface Name="Proje.Adil_Staj.IOzetle">
-    <Position X="13.5" Y="4.75" Width="1.75" />
+    <Position X="13.5" Y="4.5" Width="1.75" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA=</HashCode>
       <FileName>IOzetle.cs</FileName>
     </TypeIdentifier>
   </Interface>
   <Interface Name="Proje.Adil_Staj.IYetenekEslestir">
-    <Position X="13.5" Y="3.5" Width="1.75" />
+    <Position X="13.5" Y="3.25" Width="1.75" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>IYetenekEslestir.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Proje.Adil_Staj.IAiDegerlendirici">
+    <Position X="13.5" Y="7" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>IAiDegerlendirici.cs</FileName>
     </TypeIdentifier>
   </Interface>
   <Font Name="Segoe UI" Size="9" />
